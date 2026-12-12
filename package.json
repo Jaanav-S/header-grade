@@ -1,0 +1,12 @@
+{
+  "name": "header-grade",
+  "version": "0.1.0",
+  "description": "Grade HTTP security headers",
+  "main": "checks.js",
+  "bin": { "header-grade": "cli.js" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
