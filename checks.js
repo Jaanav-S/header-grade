@@ -34,3 +34,7 @@ function parseRawHeaders(text) {
 function first(value) {
   return Array.isArray(value) ? value[0] : value;
 }
+
+function result(id, ok, severity, message, fix) {
+  return { id, ok, severity, message, fix: ok ? null : fix };
+}
