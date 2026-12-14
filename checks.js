@@ -30,3 +30,7 @@ function parseRawHeaders(text) {
   }
   return headers;
 }
+
+function first(value) {
+  return Array.isArray(value) ? value[0] : value;
+}
