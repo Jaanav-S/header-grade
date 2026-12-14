@@ -12,3 +12,8 @@ function parseCsp(value) {
   }
   return directives;
 }
+
+// The sources that actually govern scripts: script-src, falling back to default-src.
+function scriptSources(directives) {
+  return directives.get('script-src') || directives.get('default-src') || null;
+}
