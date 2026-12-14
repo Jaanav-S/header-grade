@@ -19,3 +19,14 @@ function normalize(headers) {
   }
   return out;
 }
+
+function parseRawHeaders(text) {
+  const headers = {};
+  for (const line of text.split(/\r?\n/)) {
+    const match = line.match(/^([\w-]+):\s*(.*)$/);
+    if (!match) continue;
+    const key = match[1].toLowerCase();
+    headers[key] = headers[key] ? [].concat(headers[key], match[2]) : match[2];
+  }
+  return headers;
+}
