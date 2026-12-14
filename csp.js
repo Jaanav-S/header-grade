@@ -17,3 +17,10 @@ function parseCsp(value) {
 function scriptSources(directives) {
   return directives.get('script-src') || directives.get('default-src') || null;
 }
+
+function allowsInlineScripts(sources) {
+  if (!sources) return true;
+  const hasNonceOrHash = sources.some((s) => /^'(nonce-|sha(256|384|512)-)/.test(s));
+  // 'unsafe-inline' is ignored by browsers when a nonce or hash is present.
+  return sources.includes("'unsafe-inline'") && !hasNonceOrHash;
+}
