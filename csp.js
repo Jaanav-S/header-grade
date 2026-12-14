@@ -24,3 +24,9 @@ function allowsInlineScripts(sources) {
   // 'unsafe-inline' is ignored by browsers when a nonce or hash is present.
   return sources.includes("'unsafe-inline'") && !hasNonceOrHash;
 }
+
+function isWildcard(sources) {
+  return (sources || []).some((s) => s === '*' || s === 'http:' || s === 'https:' || s === 'data:');
+}
+
+module.exports = { parseCsp, scriptSources, allowsInlineScripts, isWildcard };
