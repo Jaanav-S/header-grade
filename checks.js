@@ -124,3 +124,13 @@ function audit(headers, { https = true } = {}) {
     checkDisclosure(h),
   ];
 }
+
+function grade(results) {
+  const total = results.reduce((sum, r) => sum + WEIGHTS[r.severity], 0);
+  const lost = results.filter((r) => !r.ok).reduce((sum, r) => sum + WEIGHTS[r.severity], 0);
+  const score = total ? Math.round(100 * (total - lost) / total) : 100;
+  const letter = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 45 ? 'D' : 'F';
+  return { score, letter };
+}
+
+module.exports = { audit, grade, normalize, parseRawHeaders };
