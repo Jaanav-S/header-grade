@@ -80,3 +80,17 @@ function checkFraming(h) {
   return result('framing', ok, 'medium', 'Page can be framed by other sites (clickjacking)',
     "Add frame-ancestors 'self' to the CSP, or X-Frame-Options: DENY");
 }
+
+function checkSimple(h) {
+  const referrer = (first(h['referrer-policy']) || '').split(',').pop().trim().toLowerCase();
+  return [
+    result('nosniff', (first(h['x-content-type-options']) || '').toLowerCase() === 'nosniff', 'medium',
+      'X-Content-Type-Options is not nosniff', 'Add: X-Content-Type-Options: nosniff'),
+    result('referrer', SAFE_REFERRERS.has(referrer), 'low', 'Referrer-Policy may leak full URLs',
+      'Add: Referrer-Policy: strict-origin-when-cross-origin'),
+    result('permissions', !!h['permissions-policy'], 'low', 'No Permissions-Policy',
+      'Add a Permissions-Policy disabling features you don\'t use, e.g. camera=(), microphone=()'),
+    result('coop', !!h['cross-origin-opener-policy'], 'low', 'No Cross-Origin-Opener-Policy',
+      'Add: Cross-Origin-Opener-Policy: same-origin'),
+  ];
+}
