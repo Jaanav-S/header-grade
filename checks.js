@@ -112,3 +112,15 @@ function checkDisclosure(h) {
   return result('disclosure', leaks.length === 0, 'low', `Software versions disclosed (${leaks.join('; ')})`,
     'Remove version numbers from Server / X-Powered-By');
 }
+
+function audit(headers, { https = true } = {}) {
+  const h = normalize(headers);
+  return [
+    ...checkCsp(h),
+    checkHsts(h, https),
+    checkFraming(h),
+    ...checkSimple(h),
+    ...checkCookies(h),
+    checkDisclosure(h),
+  ];
+}
