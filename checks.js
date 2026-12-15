@@ -94,3 +94,13 @@ function checkSimple(h) {
       'Add: Cross-Origin-Opener-Policy: same-origin'),
   ];
 }
+
+function checkCookies(h) {
+  const cookies = [].concat(h['set-cookie'] || []);
+  return cookies.map((cookie) => {
+    const name = cookie.split('=')[0].trim();
+    const missing = ['Secure', 'HttpOnly', 'SameSite'].filter((flag) => !new RegExp(`;\\s*${flag}`, 'i').test(cookie));
+    return result(`cookie:${name}`, missing.length === 0, missing.includes('Secure') ? 'medium' : 'low',
+      `Cookie ${name} is missing ${missing.join(', ')}`, `Set ${missing.join('; ')} on ${name}`);
+  });
+}
