@@ -72,3 +72,11 @@ function checkHsts(h, isHttps) {
   return result('hsts', ok, 'medium', `HSTS is weak (max-age=${maxAge}${/includesubdomains/i.test(value) ? '' : ', no includeSubDomains'})`,
     'Use max-age=31536000 or more and includeSubDomains');
 }
+
+function checkFraming(h) {
+  const csp = parseCsp(first(h['content-security-policy']));
+  const xfo = (first(h['x-frame-options']) || '').toUpperCase();
+  const ok = csp.has('frame-ancestors') || xfo === 'DENY' || xfo === 'SAMEORIGIN';
+  return result('framing', ok, 'medium', 'Page can be framed by other sites (clickjacking)',
+    "Add frame-ancestors 'self' to the CSP, or X-Frame-Options: DENY");
+}
