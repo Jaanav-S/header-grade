@@ -60,3 +60,15 @@ function checkCsp(h) {
     result('csp-base', d.has('base-uri'), 'low', 'base-uri is not restricted', "Add base-uri 'self'"),
   ];
 }
+
+function checkHsts(h, isHttps) {
+  const value = first(h['strict-transport-security']);
+  if (!value) {
+    return result('hsts', !isHttps, 'high', 'No Strict-Transport-Security',
+      'Add: Strict-Transport-Security: max-age=31536000; includeSubDomains');
+  }
+  const maxAge = Number((value.match(/max-age=(\d+)/i) || [])[1] || 0);
+  const ok = maxAge >= MIN_HSTS && /includesubdomains/i.test(value);
+  return result('hsts', ok, 'medium', `HSTS is weak (max-age=${maxAge}${/includesubdomains/i.test(value) ? '' : ', no includeSubDomains'})`,
+    'Use max-age=31536000 or more and includeSubDomains');
+}
