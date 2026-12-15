@@ -38,3 +38,25 @@ function first(value) {
 function result(id, ok, severity, message, fix) {
   return { id, ok, severity, message, fix: ok ? null : fix };
 }
+
+function checkCsp(h) {
+  const value = first(h['content-security-policy']);
+  if (!value) {
+    return [result('csp', false, 'high', 'No Content-Security-Policy',
+      "Start with: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'")];
+  }
+  const d = parseCsp(value);
+  const scripts = scriptSources(d);
+  return [
+    result('csp-scripts', !!scripts && !allowsInlineScripts(scripts), 'high',
+      scripts ? "script sources allow 'unsafe-inline'" : 'no script-src or default-src',
+      "Remove 'unsafe-inline' and use nonces or hashes for inline scripts"),
+    result('csp-eval', !(scripts || []).includes("'unsafe-eval'"), 'medium', "script sources allow 'unsafe-eval'",
+      "Remove 'unsafe-eval'; replace eval()/new Function() in your code"),
+    result('csp-wildcard', !isWildcard(scripts), 'high', 'scripts may load from any host',
+      'List the exact hosts you load scripts from'),
+    result('csp-object', (d.get('object-src') || scriptSources(d) || []).join(' ') === "'none'", 'medium',
+      "object-src is not 'none'", "Add object-src 'none'"),
+    result('csp-base', d.has('base-uri'), 'low', 'base-uri is not restricted', "Add base-uri 'self'"),
+  ];
+}
