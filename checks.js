@@ -104,3 +104,11 @@ function checkCookies(h) {
       `Cookie ${name} is missing ${missing.join(', ')}`, `Set ${missing.join('; ')} on ${name}`);
   });
 }
+
+function checkDisclosure(h) {
+  const leaks = ['server', 'x-powered-by', 'x-aspnet-version']
+    .filter((name) => h[name] && /\d/.test(first(h[name])))
+    .map((name) => `${name}: ${first(h[name])}`);
+  return result('disclosure', leaks.length === 0, 'low', `Software versions disclosed (${leaks.join('; ')})`,
+    'Remove version numbers from Server / X-Powered-By');
+}
