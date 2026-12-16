@@ -55,3 +55,8 @@ test('missing HSTS is fine over plain http', () => {
   const { 'Strict-Transport-Security': _, ...rest } = STRONG;
   assert.ok(!failed(audit(rest, { https: false })).includes('hsts'));
 });
+
+test('cookie flags', () => {
+  const results = audit({ ...STRONG, 'Set-Cookie': ['a=1; Secure; HttpOnly; SameSite=Strict', 'b=2; Path=/'] });
+  assert.deepStrictEqual(failed(results), ['cookie:b']);
+});
