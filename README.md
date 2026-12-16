@@ -34,3 +34,9 @@ Every check is worth points; failures lose them according to severity.
 
 For `--file`, paste the raw response headers, one `Name: value` per line
 (for example, copied from your browser's network tab).
+
+## Tests
+
+```
+npm test
+```
