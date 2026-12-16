@@ -65,3 +65,9 @@ test('version disclosure', () => {
   assert.ok(failed(audit({ ...STRONG, Server: 'nginx/1.18.0' })).includes('disclosure'));
   assert.ok(!failed(audit({ ...STRONG, Server: 'nginx' })).includes('disclosure'));
 });
+
+test('parseRawHeaders handles repeated headers', () => {
+  const h = parseRawHeaders('HTTP/1.1 200 OK\nSet-Cookie: a=1\nset-cookie: b=2\nX-Frame-Options: DENY\n');
+  assert.deepStrictEqual(h['set-cookie'], ['a=1', 'b=2']);
+  assert.strictEqual(h['x-frame-options'], 'DENY');
+});
