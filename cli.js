@@ -26,3 +26,20 @@ function printReport(source, results, { score, letter }) {
     if (!r.ok) console.log(`         fix: ${r.fix}`);
   }
 }
+
+async function main() {
+  const args = process.argv.slice(2);
+  try {
+    const { headers, https, source } = await loadHeaders(args);
+    const results = audit(headers, { https });
+    const summary = grade(results);
+    if (args.includes('--json')) console.log(JSON.stringify({ source, ...summary, results }, null, 2));
+    else printReport(source, results, summary);
+    process.exitCode = summary.letter <= 'B' ? 0 : 1;
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 2;
+  }
+}
+
+main();
