@@ -22,3 +22,8 @@ test('parseCsp keeps the first occurrence of a directive', () => {
   assert.deepStrictEqual(d.get('script-src'), ["'self'"]);
   assert.deepStrictEqual(d.get('img-src'), ['data:']);
 });
+
+test('unsafe-inline is neutralised by a nonce', () => {
+  assert.ok(allowsInlineScripts(["'self'", "'unsafe-inline'"]));
+  assert.ok(!allowsInlineScripts(["'self'", "'unsafe-inline'", "'nonce-xyz'"]));
+});
