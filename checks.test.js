@@ -46,3 +46,7 @@ test('weak CSP is flagged', () => {
     assert.ok(failed(results).includes(id), id);
   }
 });
+
+test('short HSTS is flagged', () => {
+  assert.ok(failed(audit({ ...STRONG, 'Strict-Transport-Security': 'max-age=300' })).includes('hsts'));
+});
