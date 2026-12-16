@@ -33,3 +33,9 @@ test('a strong configuration gets an A', () => {
   assert.deepStrictEqual(failed(results), []);
   assert.strictEqual(grade(results).letter, 'A');
 });
+
+test('no headers at all gets an F', () => {
+  const results = audit({});
+  assert.ok(failed(results).includes('csp') && failed(results).includes('hsts'));
+  assert.strictEqual(grade(results).letter, 'F');
+});
