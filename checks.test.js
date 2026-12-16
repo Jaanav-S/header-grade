@@ -27,3 +27,9 @@ test('unsafe-inline is neutralised by a nonce', () => {
   assert.ok(allowsInlineScripts(["'self'", "'unsafe-inline'"]));
   assert.ok(!allowsInlineScripts(["'self'", "'unsafe-inline'", "'nonce-xyz'"]));
 });
+
+test('a strong configuration gets an A', () => {
+  const results = audit(STRONG);
+  assert.deepStrictEqual(failed(results), []);
+  assert.strictEqual(grade(results).letter, 'A');
+});
