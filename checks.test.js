@@ -60,3 +60,8 @@ test('cookie flags', () => {
   const results = audit({ ...STRONG, 'Set-Cookie': ['a=1; Secure; HttpOnly; SameSite=Strict', 'b=2; Path=/'] });
   assert.deepStrictEqual(failed(results), ['cookie:b']);
 });
+
+test('version disclosure', () => {
+  assert.ok(failed(audit({ ...STRONG, Server: 'nginx/1.18.0' })).includes('disclosure'));
+  assert.ok(!failed(audit({ ...STRONG, Server: 'nginx' })).includes('disclosure'));
+});
