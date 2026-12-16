@@ -14,3 +14,11 @@ const STRONG = {
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Set-Cookie': 'session=abc; Path=/; Secure; HttpOnly; SameSite=Lax',
 };
+
+const failed = (results) => results.filter((r) => !r.ok).map((r) => r.id);
+
+test('parseCsp keeps the first occurrence of a directive', () => {
+  const d = parseCsp("script-src 'self'; script-src *; img-src data:");
+  assert.deepStrictEqual(d.get('script-src'), ["'self'"]);
+  assert.deepStrictEqual(d.get('img-src'), ['data:']);
+});
