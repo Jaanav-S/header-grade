@@ -24,3 +24,8 @@ node cli.js https://your-site.example --json
 | `Cross-Origin-Opener-Policy` | Present |
 | `Set-Cookie` | `Secure`, `HttpOnly`, `SameSite` on every cookie |
 | `Server`, `X-Powered-By` | Not revealing software versions |
+
+## Grading
+
+Every check is worth points; failures lose them according to severity.
+90+ is an A, 75+ a B, 60+ a C, 45+ a D, anything lower an F.
