@@ -10,3 +10,17 @@ node cli.js https://your-site.example
 node cli.js --file saved-headers.txt
 node cli.js https://your-site.example --json
 ```
+
+## What it checks
+
+| Header | Looks for |
+|---|---|
+| `Content-Security-Policy` | Present, `default-src` or `script-src` set, no `'unsafe-inline'`/`'unsafe-eval'`/`*` for scripts, `object-src` and `base-uri` locked down |
+| `Strict-Transport-Security` | `max-age` of at least 180 days, `includeSubDomains` |
+| `X-Content-Type-Options` | `nosniff` |
+| Clickjacking | `frame-ancestors` in CSP or `X-Frame-Options` |
+| `Referrer-Policy` | A value that doesn't leak full URLs cross-origin |
+| `Permissions-Policy` | Present |
+| `Cross-Origin-Opener-Policy` | Present |
+| `Set-Cookie` | `Secure`, `HttpOnly`, `SameSite` on every cookie |
+| `Server`, `X-Powered-By` | Not revealing software versions |
