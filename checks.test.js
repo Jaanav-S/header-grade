@@ -39,3 +39,10 @@ test('no headers at all gets an F', () => {
   assert.ok(failed(results).includes('csp') && failed(results).includes('hsts'));
   assert.strictEqual(grade(results).letter, 'F');
 });
+
+test('weak CSP is flagged', () => {
+  const results = audit({ ...STRONG, 'Content-Security-Policy': "default-src *; script-src * 'unsafe-inline' 'unsafe-eval'" });
+  for (const id of ['csp-scripts', 'csp-eval', 'csp-wildcard', 'csp-object']) {
+    assert.ok(failed(results).includes(id), id);
+  }
+});
