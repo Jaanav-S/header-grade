@@ -29,3 +29,8 @@ node cli.js https://your-site.example --json
 
 Every check is worth points; failures lose them according to severity.
 90+ is an A, 75+ a B, 60+ a C, 45+ a D, anything lower an F.
+
+## Saved headers format
+
+For `--file`, paste the raw response headers, one `Name: value` per line
+(for example, copied from your browser's network tab).
