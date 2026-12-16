@@ -50,3 +50,8 @@ test('weak CSP is flagged', () => {
 test('short HSTS is flagged', () => {
   assert.ok(failed(audit({ ...STRONG, 'Strict-Transport-Security': 'max-age=300' })).includes('hsts'));
 });
+
+test('missing HSTS is fine over plain http', () => {
+  const { 'Strict-Transport-Security': _, ...rest } = STRONG;
+  assert.ok(!failed(audit(rest, { https: false })).includes('hsts'));
+});
