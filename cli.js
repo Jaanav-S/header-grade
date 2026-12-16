@@ -17,3 +17,12 @@ async function loadHeaders(args) {
   if (cookies.length) headers['set-cookie'] = cookies;
   return { headers, https: response.url.startsWith('https:'), source: response.url };
 }
+
+function printReport(source, results, { score, letter }) {
+  console.log(`${source}\nGrade ${letter} (${score}/100)\n`);
+  for (const r of results) {
+    const mark = r.ok ? 'PASS' : r.severity.toUpperCase().padEnd(6);
+    console.log(`[${mark.padEnd(6)}] ${r.ok ? r.id : r.message}`);
+    if (!r.ok) console.log(`         fix: ${r.fix}`);
+  }
+}
